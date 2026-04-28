@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AMFI Portfolio Value Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">AMFI NAV Explorer</p>
+        <h1>Check the current value of your mutual fund units.</h1>
+        <p class="hero-copy">
+          Search a scheme from the AMFI NAV data, enter your units, and the page
+          will calculate the portfolio value instantly.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <div class="panel controls-panel">
+          <div class="status-row">
+            <span id="data-status" class="status-pill">Loading NAV data...</span>
+            <span id="scheme-count" class="status-text"></span>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Fund name</span>
+            <input
+              id="fund-search"
+              class="text-input"
+              type="text"
+              placeholder="Start typing a scheme name"
+              autocomplete="off"
+            />
+          </label>
+
+          <div id="results" class="results" role="listbox" aria-label="Fund matches"></div>
+
+          <label class="field">
+            <span class="field-label">Units</span>
+            <input
+              id="units-input"
+              class="text-input"
+              type="number"
+              min="0"
+              step="0.0001"
+              value="0"
+              placeholder="Enter units"
+            />
+          </label>
+        </div>
+
+        <div class="panel value-panel">
+          <div class="value-header">
+            <p class="value-kicker">Portfolio value</p>
+            <h2 id="portfolio-value">INR 0.00</h2>
+          </div>
+
+          <div class="details-grid">
+            <article class="detail-card detail-card-wide">
+              <p class="detail-label">Selected fund</p>
+              <h3 id="selected-name">Choose a fund to begin</h3>
+              <p id="selected-meta" class="detail-muted">
+                NAV, date, and scheme code will appear here.
+              </p>
+            </article>
+
+            <article class="detail-card">
+              <p class="detail-label">Latest NAV</p>
+              <h3 id="selected-nav">INR 0.0000</h3>
+            </article>
+
+            <article class="detail-card">
+              <p class="detail-label">Units</p>
+              <h3 id="display-units">0</h3>
+            </article>
+
+            <article class="detail-card">
+              <p class="detail-label">Date</p>
+              <h3 id="selected-date">-</h3>
+            </article>
+
+            <article class="detail-card">
+              <p class="detail-label">Scheme code</p>
+              <h3 id="selected-code">-</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
